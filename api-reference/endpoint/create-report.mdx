@@ -24,6 +24,10 @@ The Create Report endpoint creates a persistent Report object. The server proces
   Approximate report length. Must be one of `SHORT_MEMO`, `EXEC_MEMO`, `MID_REPORT`, or `LONG_REPORT`.
 </ParamField>
 
+<ParamField body="labels" type="object">
+  A dictionary of string key-value pairs for your own record keeping. Use this to attach metadata to the report, such as the project or team it belongs to (for example, `{"project": "tax-reform", "team": "policy"}`).
+</ParamField>
+
 <ParamField body="is_test" type="boolean">
   Set to `true` to validate the request and create a Report with example data without running report generation. Required fields such as `topic`, `structure`, `audience`, and `length` are still validated normally.
 </ParamField>
@@ -78,6 +82,10 @@ On success, returns the created Report object. For normal requests, `result` is 
   Public UUID for the Report.
 </ResponseField>
 
+<ResponseField name="labels" type="object">
+  Labels provided in the request.
+</ResponseField>
+
 <ResponseField name="is_test" type="boolean">
   Whether the Report was created in test mode.
 </ResponseField>
@@ -113,6 +121,7 @@ curl -X POST "https://parsagon.io/api/events/v1/reports/" \
   "progress": 0,
   "error": null,
   "uuid": "90df802d-c875-4dd7-830a-99242cfd74e0",
+  "labels": {},
   "is_test": false
 }
 ```
@@ -161,6 +170,7 @@ In test mode, `POST /reports/` returns a dummy Report object with `result`, `pro
   "progress": 100,
   "error": null,
   "uuid": "90df802d-c875-4dd7-830a-99242cfd74e0",
+  "labels": {},
   "is_test": true
 }
 ```
